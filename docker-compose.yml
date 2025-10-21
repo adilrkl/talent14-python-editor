@@ -1,0 +1,55 @@
+services:
+  caddy:
+    image: caddy:latest
+    container_name: python-editor-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+
+  postgres:
+    image: postgres:13
+    container_name: python-editor-postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: python_editor_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio
+    container_name: python-editor-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-editor-container
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - minio
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  minio_data:

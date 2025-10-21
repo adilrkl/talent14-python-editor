@@ -1,0 +1,9 @@
+Flask>=2.0
+Flask-SocketIO>=5.1.0
+python-socketio>=5.4.0
+python-engineio>=4.2.0
+eventlet>=0.30.0
+pygame
+SQLAlchemy==1.4.22
+psycopg2-binary==2.9.9
+boto3==1.26.100

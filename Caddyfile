@@ -1,0 +1,12 @@
+localhost {
+    # Lokal geliştirme için otomatik olarak güvenilir bir HTTPS sertifikası oluşturur.
+    tls internal
+
+    # Strip /vnc prefix so upstream sees '/?token=...' (needed by websockify TokenFile)
+    handle_path /vnc* {
+        reverse_proxy backend:6100
+    }
+
+    # All other traffic to Flask backend
+    reverse_proxy backend:5000
+}
